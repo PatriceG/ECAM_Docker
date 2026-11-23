@@ -133,7 +133,7 @@ code Dockerfile
 
 - Nous allons commencer par spécifier l'image de base à partir de laquelle nous allons construire notre image.
 - Nous n'allons pas utiliser l'image officielle afin que l'exercice soit plus didactique.
-- Nous allons partir d'une image de base ubuntu, qui n'est pas la plus optimisée, mais qui nous permettra de comprendre comment fonctionne docker.
+- Nous allons partir d'une image de base debian, qui n'est pas la plus optimisée, mais qui nous permettra de comprendre comment fonctionne docker.
 
 ---
 
@@ -145,7 +145,7 @@ Les commandes ci-dessous sont à ajouter au fichier Dockerfile:
 Dans cette image de base, nous allons installer nginx:
 
 ```dockerfile
-FROM ubuntu
+FROM debian:bookworm-slim
 RUN apt-get -y update && apt-get -y install nginx
 ```
 
@@ -178,7 +178,7 @@ Démarrer nginx au démarrage du container:
 Le Dockerfile complet est donc:
 ```dockerfile
 #image de base
-FROM ubuntu
+FROM debian:bookworm-slim
 #installation de nginx
 RUN apt-get -y update && apt-get -y install nginx
 #copie du fichier de config de nginx
@@ -226,7 +226,7 @@ Cette commande lance l'exécution des instructions du Dockerfile et la construct
 
 
 ```bash
-=> [1/3] FROM docker.io/library/ubuntu:latest
+=> [1/3] FROM docker.io/library/debian:bookworm-slim
 => [internal] load build context
 => CACHED [2/3] RUN apt-get -y update && apt-get -y install nginx
 => CACHED [3/3] COPY default /etc/nginx/sites-available/default
