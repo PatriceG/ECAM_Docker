@@ -16,8 +16,8 @@ transition: slide-left
 # enable MDC Syntax: https://sli.dev/guide/syntax#mdc-syntax
 mdc: true
 
-#enable PDF generation
-download: true
+#disable PDF generation since it no longer works on CI. PDF export is now explicit via npm run export
+download: false
 
 title: Docker - Crash Course
 class: text-center
